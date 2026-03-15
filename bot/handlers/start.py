@@ -24,7 +24,7 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 "id": user.id,
                 "first_name": user.first_name,
                 "username": user.username,
-                "note": user.first_name,
+                "note": user.first_name,  # Важно: поле note для отображаемого имени
                 "added_at": datetime.now().isoformat()
             })
             print(f"✅ Новый ученик: {user.first_name}")
@@ -40,6 +40,6 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"• 📏 ОГЭ\n"
         f"• 🎓 Школьная программа\n\n"
         f"Выбери раздел в меню.",
-        
+        parse_mode="Markdown",
         reply_markup=get_main_keyboard(is_teacher=is_teacher)
     )

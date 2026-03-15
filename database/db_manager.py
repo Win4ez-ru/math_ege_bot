@@ -5,7 +5,7 @@ from datetime import datetime
 from config.settings import ADMIN_ID
 
 class Database:
-    def __init__(self, file_path="math_bot_data.json"):
+    def __init__(self, file_path="math_bot_data_test.json"):
         self.file_path = file_path
         self.data = self.load()
     
@@ -20,7 +20,9 @@ class Database:
             "materials": [],    # все материалы
             "students": {},     # ученики
             "homework": {},     # домашние задания
-            "progress": {}      # прогресс
+            "progress": {},     # прогресс
+            "quiz_topics": {},  # темы для квизов
+            "quizzes": {}       # вопросы для квизов
         }
     
     def save(self):
@@ -66,47 +68,37 @@ class Database:
         topics_data = {
             "ege_profile": [
                 # Первая часть
-                {"id": "ege_profile_1", "name": "Планиметрия (№1)", "part": 1, "order": 1, "icon": "📐"},
-                {"id": "ege_profile_2", "name": "Векторы (№2)", "part": 1, "order": 2, "icon": "➡️"},
-                {"id": "ege_profile_3", "name": "Стереометрия (№3)", "part": 1, "order": 3, "icon": "🧊"},
-                {"id": "ege_profile_4_5", "name": "Теория вероятностей (№4, №5)", "part": 1, "order": 4, "icon": "🎲"},  # Объединено
-                {"id": "ege_profile_6", "name": "Уравнения и системы (№6)", "part": 1, "order": 5, "icon": "⚖️"},
-                {"id": "ege_profile_7", "name": "Алгебра и вычисления (№7)", "part": 1, "order": 6, "icon": "🔢"},
-                {"id": "ege_profile_8_12", "name": "Производная (№8, №12)", "part": 1, "order": 7, "icon": "📈"},  # Объединено
-                {"id": "ege_profile_9", "name": "Текстовые задачи (№9, №10)", "part": 1, "order": 8, "icon": "📝"},
-                {"id": "ege_profile_11", "name": "Графики (№11)", "part": 1, "order": 9, "icon": "📊"},
+                {"id": "ege_profile_1", "name": "📐 Планиметрия (№1)", "part": 1, "order": 1, "icon": "📐"},
+                {"id": "ege_profile_2", "name": "➡️ Векторы (№2)", "part": 1, "order": 2, "icon": "➡️"},
+                {"id": "ege_profile_3", "name": "🧊 Стереометрия (№3)", "part": 1, "order": 3, "icon": "🧊"},
+                {"id": "ege_profile_4_5", "name": "🎲 Теория вероятностей (№4, №5)", "part": 1, "order": 4, "icon": "🎲"},
+                {"id": "ege_profile_6", "name": "⚖️ Уравнения и системы (№6)", "part": 1, "order": 5, "icon": "⚖️"},
+                {"id": "ege_profile_7", "name": "🔢 Алгебра и вычисления (№7)", "part": 1, "order": 6, "icon": "🔢"},
+                {"id": "ege_profile_8_12", "name": "📈 Производная (№8, №12)", "part": 1, "order": 7, "icon": "📈"},
+                {"id": "ege_profile_9", "name": "📝 Текстовые задачи (№9, №10)", "part": 1, "order": 8, "icon": "📝"},
+                {"id": "ege_profile_11", "name": "📊 Графики (№11)", "part": 1, "order": 9, "icon": "📊"},
                 
                 # Вторая часть
-                {"id": "ege_profile_13", "name": "Уравнения (№13)", "part": 2, "order": 10, "icon": "⚖️"},
-                {"id": "ege_profile_14", "name": "Стереометрия (№14)", "part": 2, "order": 11, "icon": "🧊"},
-                {"id": "ege_profile_15", "name": "Неравенства (№15)", "part": 2, "order": 12, "icon": "≷"},
-                {"id": "ege_profile_16", "name": "Экономика (№16)", "part": 2, "order": 13, "icon": "💰"},
-                {"id": "ege_profile_17", "name": "Планиметрия (№17)", "part": 2, "order": 14, "icon": "📐"},
-                {"id": "ege_profile_18", "name": "Параметр (№18)", "part": 2, "order": 15, "icon": "⚙️"},
-                {"id": "ege_profile_19", "name": "Свойства чисел (№19)", "part": 2, "order": 16, "icon": "🔢"}
+                {"id": "ege_profile_13", "name": "⚖️ Уравнения (№13)", "part": 2, "order": 10, "icon": "⚖️"},
+                {"id": "ege_profile_14", "name": "🧊 Стереометрия (№14)", "part": 2, "order": 11, "icon": "🧊"},
+                {"id": "ege_profile_15", "name": "≷ Неравенства (№15)", "part": 2, "order": 12, "icon": "≷"},
+                {"id": "ege_profile_16", "name": "💰 Экономика (№16)", "part": 2, "order": 13, "icon": "💰"},
+                {"id": "ege_profile_17", "name": "📐 Планиметрия (№17)", "part": 2, "order": 14, "icon": "📐"},
+                {"id": "ege_profile_18", "name": "⚙️ Параметр (№18)", "part": 2, "order": 15, "icon": "⚙️"},
+                {"id": "ege_profile_19", "name": "🔢 Свойства чисел (№19)", "part": 2, "order": 16, "icon": "🔢"}
             ],
             "ege_base": [
-                {"id": "ege_base_1", "name": "Алгебра", "order": 1, "icon": "🔢"},
-                {"id": "ege_base_2", "name": "Геометрия", "order": 2, "icon": "📐"},
-                {"id": "ege_base_3", "name": "Вероятность", "order": 3, "icon": "🎲"},
-                {"id": "ege_base_4", "name": "Уравнения", "order": 4, "icon": "⚖️"},
-                {"id": "ege_base_5", "name": "Неравенства", "order": 5, "icon": "≷"},
-                {"id": "ege_base_6", "name": "Функции", "order": 6, "icon": "📈"},
-                {"id": "ege_base_7", "name": "Текстовые задачи", "order": 7, "icon": "📝"},
-                {"id": "ege_base_8", "name": "Производная", "order": 8, "icon": "📉"},
-                {"id": "ege_base_9", "name": "Планиметрия", "order": 9, "icon": "📐"},
-                {"id": "ege_base_10", "name": "Стереометрия", "order": 10, "icon": "🧊"},
-                {"id": "ege_base_11", "name": "Графики", "order": 11, "icon": "📊"},
-                {"id": "ege_base_12", "name": "Логарифмы", "order": 12, "icon": "📏"},
-                {"id": "ege_base_13", "name": "Тригонометрия", "order": 13, "icon": "📐"},
-                {"id": "ege_base_14", "name": "Производная и интегралы", "order": 14, "icon": "📈"},
-                {"id": "ege_base_15", "name": "Экономические задачи", "order": 15, "icon": "💰"},
-                {"id": "ege_base_16", "name": "Сложные задачи", "order": 16, "icon": "⭐"},
-                {"id": "ege_base_17", "name": "Параметры", "order": 17, "icon": "⚙️"},
-                {"id": "ege_base_18", "name": "Числа и свойства", "order": 18, "icon": "🔢"},
-                {"id": "ege_base_19", "name": "Логика", "order": 19, "icon": "🧠"},
-                {"id": "ege_base_20", "name": "Анализ", "order": 20, "icon": "📊"},
-                {"id": "ege_base_21", "name": "Комбинаторика", "order": 21, "icon": "🔄"}
+                # Арифметика и вычисления (Алгебра)
+                {"id": "ege_base_text", "name": "📝 Текстовые задачи (20)", "category": "algebra", "order": 1, "icon": "📝"},
+                {"id": "ege_base_derivative", "name": "📈 Производная (7)", "category": "algebra", "order": 2, "icon": "📈"},
+                {"id": "ege_base_probability", "name": "🎲 Вероятность и логика (5, 21)", "category": "algebra", "order": 3, "icon": "🎲"},
+                {"id": "ege_base_everyday", "name": "💰 Житейская математика (1, 6, 15)", "category": "algebra", "order": 4, "icon": "💰"},
+                {"id": "ege_base_equations", "name": "⚖️ Уравнения и неравенства (17, 18)", "category": "algebra", "order": 5, "icon": "⚖️"},
+                {"id": "ege_base_calculations", "name": "🧮 Вычисления (2, 3, 14, 16)", "category": "algebra", "order": 6, "icon": "🧮"},
+                
+                # Геометрия
+                {"id": "ege_base_planimetry", "name": "📏 Планиметрия (8, 9, 12)", "category": "geometry", "order": 7, "icon": "📏"},
+                {"id": "ege_base_stereometry", "name": "🧊 Стереометрия (11, 13)", "category": "geometry", "order": 8, "icon": "🧊"},
             ],
             "oge": [
                 {"id": "oge_1", "name": "Числа и вычисления", "order": 1, "icon": "🔢"},
@@ -152,7 +144,6 @@ class Database:
             if section_id not in self.data["topics"]:
                 self.data["topics"][section_id] = []
             
-            # Добавляем только новые темы
             existing_topic_ids = [t["id"] for t in self.data["topics"][section_id]]
             for topic in topics:
                 if topic["id"] not in existing_topic_ids:
@@ -199,13 +190,11 @@ class Database:
         if "materials" in self.data:
             for i, material in enumerate(self.data["materials"]):
                 if material["id"] == material_id:
-                    # Если есть файл на диске, удаляем его
                     if material.get("file_path") and os.path.exists(material["file_path"]):
                         try:
                             os.remove(material["file_path"])
                             print(f"✅ Файл удален: {material['file_path']}")
-                        
-                            # Проверяем, не пустая ли папка
+                            
                             folder = os.path.dirname(material["file_path"])
                             if os.path.exists(folder) and not os.listdir(folder):
                                 os.rmdir(folder)
@@ -214,7 +203,6 @@ class Database:
                         except Exception as e:
                             print(f"Ошибка при удалении файла: {e}")
                 
-                    # Удаляем из базы
                     deleted = self.data["materials"].pop(i)
                     self.save()
                     return deleted
@@ -266,6 +254,27 @@ class Database:
     def get_student(self, student_id):
         return self.data["students"].get(str(student_id))
     
+    def delete_student(self, student_id):
+        """Удаляет ученика из базы данных"""
+        student_id_str = str(student_id)
+        
+        if student_id_str in self.data.get("students", {}):
+            deleted_student = self.data["students"].pop(student_id_str)
+            
+            if "progress" in self.data and student_id_str in self.data["progress"]:
+                del self.data["progress"][student_id_str]
+            
+            if "homework" in self.data:
+                for hw_id, hw in self.data["homework"].items():
+                    if student_id in hw.get("student_ids", []):
+                        hw["student_ids"].remove(student_id)
+            
+            self.save()
+            print(f"✅ Ученик {deleted_student.get('first_name')} удален")
+            return True
+        
+        return False
+    
     # ===== Прогресс =====
     def add_progress(self, student_id, section_id, topic, grade, comment=""):
         if "progress" not in self.data:
@@ -298,8 +307,8 @@ class Database:
         homework_data["id"] = homework_id
         homework_data["created_at"] = datetime.now().isoformat()
         homework_data["status"] = "active"
-        homework_data["files"] = []  # для файлов самого задания
-        homework_data["submissions"] = {}  # ответы учеников
+        homework_data["files"] = []
+        homework_data["submissions"] = {}
         
         self.data["homework"][homework_id] = homework_data
         self.save()
@@ -340,7 +349,6 @@ class Database:
         homework_list = []
         for hw_id, hw in self.data.get("homework", {}).items():
             if student_id in hw.get("student_ids", []):
-                # Добавляем информацию о том, отправлял ли ученик ответ
                 hw_copy = hw.copy()
                 hw_copy["has_submitted"] = str(student_id) in hw.get("submissions", {})
                 hw_copy["submissions_count"] = len(hw.get("submissions", {}).get(str(student_id), []))
@@ -353,20 +361,18 @@ class Database:
         
         for hw_id, hw in self.data.get("homework", {}).items():
             submissions = hw.get("submissions", {})
-            if submissions:  # Если есть ответы
-                # Для каждого ученика, который отправил ответ
+            if submissions:
                 for student_id, answers in submissions.items():
-                    if answers:  # Если есть файлы
+                    if answers:
                         homeworks_with_answers.append({
                             "homework_id": hw_id,
                             "homework_title": hw.get("title"),
                             "section_name": hw.get("section_name"),
                             "student_id": int(student_id),
                             "answers": answers,
-                            "submitted_at": answers[-1].get("submitted_at")  # время последнего ответа
+                            "submitted_at": answers[-1].get("submitted_at")
                         })
         
-        # Сортируем по времени (сначала новые)
         return sorted(homeworks_with_answers, 
                     key=lambda x: x.get("submitted_at", ""), 
                     reverse=True)
@@ -380,12 +386,10 @@ class Database:
 
     def grade_homework(self, homework_id, student_id, grade, comment=""):
         """Поставить оценку за ДЗ и добавить в прогресс"""
-        # Получаем информацию о ДЗ
         homework = self.get_homework_by_id(homework_id)
         if not homework:
             return False
         
-        # Добавляем запись в прогресс
         self.add_progress(
             student_id=student_id,
             section_id=homework.get("section_id"),
@@ -394,7 +398,6 @@ class Database:
             comment=comment
         )
         
-        # Отмечаем ДЗ как проверенное (можно добавить поле в homework)
         if "graded" not in homework:
             homework["graded"] = {}
         
@@ -407,7 +410,138 @@ class Database:
         self.save()
         return True
 
+    # ===== Квизы (карточки с задачами) =====
+    def init_quiz_topics(self):
+        """Инициализация тем для квизов"""
+        if "quiz_topics" not in self.data:
+            self.data["quiz_topics"] = {}
+        
+        quiz_topics_data = {
+            "ege_profile": [
+                {"id": "quiz_part1_1", "name": "1️⃣ Задание 1 (Планиметрия)", "icon": "📐", "category": "part1", "order": 1},
+                {"id": "quiz_part1_2", "name": "2️⃣ Задание 2 (Векторы)", "icon": "➡️", "category": "part1", "order": 2},
+                {"id": "quiz_part1_3", "name": "3️⃣ Задание 3 (Стереометрия)", "icon": "🧊", "category": "part1", "order": 3},
+                {"id": "quiz_part1_4", "name": "4️⃣ Задание 4-5 (Вероятность)", "icon": "🎲", "category": "part1", "order": 4},
+                {"id": "quiz_part1_6", "name": "5️⃣ Задание 6 (Уравнения)", "icon": "⚖️", "category": "part1", "order": 5},
+                {"id": "quiz_part1_7", "name": "6️⃣ Задание 7 (Вычисления)", "icon": "🧮", "category": "part1", "order": 6},
+                {"id": "quiz_part1_8", "name": "7️⃣ Задание 8 (Производная)", "icon": "📈", "category": "part1", "order": 7},
+                {"id": "quiz_part1_9", "name": "8️⃣ Задание 9-10 (Текстовые)", "icon": "📝", "category": "part1", "order": 8},
+                {"id": "quiz_part1_11", "name": "9️⃣ Задание 11 (Графики)", "icon": "📊", "category": "part1", "order": 9},
+                {"id": "quiz_part1_12", "name": "🔟 Задание 12 (Производная)", "icon": "📉", "category": "part1", "order": 10},
+                
+                {"id": "quiz_graphs", "name": "📈 Графики функций", "icon": "📈", "category": "separate", "order": 11},
+                {"id": "quiz_trigonometry", "name": "📐 Тригонометрия", "icon": "📐", "category": "separate", "order": 12},
+                {"id": "quiz_planimetry", "name": "📏 Планиметрия", "icon": "📏", "category": "separate", "order": 13},
+                {"id": "quiz_stereometry", "name": "🧊 Стереометрия", "icon": "🧊", "category": "separate", "order": 14},
+            ]
+        }
+        
+        self.data["quiz_topics"] = quiz_topics_data
+        self.save()
+
+    def get_quiz_topics(self, section_id):
+        """Получить темы для квизов по разделу"""
+        if "quiz_topics" not in self.data:
+            self.data["quiz_topics"] = {}
+        
+        return self.data.get("quiz_topics", {}).get(section_id, [])
+
+    def get_quiz_categories(self, section_id):
+        """Получить категории квизов"""
+        topics = self.get_quiz_topics(section_id)
+        categories = {}
+        for topic in topics:
+            cat = topic.get("category", "other")
+            if cat not in categories:
+                categories[cat] = []
+            categories[cat].append(topic)
+        return categories
+
+    def add_quiz_question(self, section_id, topic_id, question_data):
+        """Добавить вопрос в квиз"""
+        if "quizzes" not in self.data:
+            self.data["quizzes"] = {}
+        
+        if section_id not in self.data["quizzes"]:
+            self.data["quizzes"][section_id] = {}
+        
+        if topic_id not in self.data["quizzes"][section_id]:
+            self.data["quizzes"][section_id][topic_id] = []
+        
+        import time
+        question_data["id"] = f"q_{int(time.time())}_{len(self.data['quizzes'][section_id][topic_id])}"
+        question_data["created_at"] = datetime.now().isoformat()
+        
+        self.data["quizzes"][section_id][topic_id].append(question_data)
+        self.save()
+        return question_data["id"]
+
+    def get_quiz_questions(self, section_id, topic_id, limit=20):
+        """Получить вопросы для квиза по теме"""
+        try:
+            questions = self.data.get("quizzes", {}).get(section_id, {}).get(topic_id, [])
+            import random
+            random.shuffle(questions)
+            return questions[:limit]
+        except:
+            return []
+
+    def delete_quiz_question(self, section_id, topic_id, question_id):
+        """Удалить вопрос из квиза"""
+        try:
+            questions = self.data["quizzes"][section_id][topic_id]
+            self.data["quizzes"][section_id][topic_id] = [q for q in questions if q["id"] != question_id]
+            self.save()
+            return True
+        except:
+            return False
+
+    def get_quizzes_stats(self):
+        """Статистика по квизам"""
+        stats = {}
+        try:
+            for section_id, topics in self.data.get("quizzes", {}).items():
+                section = self.get_section(section_id)
+                section_name = section["name"] if section else section_id
+                stats[section_name] = {}
+                for topic_id, questions in topics.items():
+                    topic_name = topic_id
+                    for topic in self.get_quiz_topics(section_id):
+                        if topic["id"] == topic_id:
+                            topic_name = topic["name"]
+                            break
+                    stats[section_name][topic_name] = len(questions)
+        except:
+            pass
+        return stats
+
+    def set_student_sheet(self, student_id, sheet_url):
+        """Установить ссылку на Google Sheet для ученика"""
+        student_id_str = str(student_id)
+        if student_id_str in self.data["students"]:
+            self.data["students"][student_id_str]["sheet_url"] = sheet_url
+            self.data["students"][student_id_str]["sheet_updated_at"] = datetime.now().isoformat()
+            self.save()
+            return True
+        return False
+
+    def get_student_sheet(self, student_id):
+        """Получить ссылку на Google Sheet ученика"""
+        student_id_str = str(student_id)
+        if student_id_str in self.data["students"]:
+            return self.data["students"][student_id_str].get("sheet_url")
+        return None
+
+    def get_students_without_sheet(self):
+        """Получить учеников без Google Sheet"""
+        students = []
+        for student_id, student in self.data["students"].items():
+            if not student.get("sheet_url"):
+                students.append(student)
+        return students
+
 # Глобальный экземпляр БД
-db = Database()
+db = Database("math_bot_data_test.json")
 db.init_sections()
 db.init_topics()
+db.init_quiz_topics()

@@ -1,0 +1,315 @@
+{
+  "passed": 77,
+  "failed": 0,
+  "warnings": 0,
+  "tests": [
+    {
+      "name": "Раздел 📐 ЕГЭ База существует",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел 📈 ЕГЭ Профиль существует",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел 📏 ОГЭ существует",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел 🎓 Школьная программа существует",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел ege_base: 29 тем",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел ege_profile: 16 тем",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел oge: 19 тем",
+      "status": "passed"
+    },
+    {
+      "name": "Раздел school: 12 тем",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен theory в ЕГЭ База",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен tasks в ЕГЭ База",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен useful_files в ЕГЭ База",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен theory в ЕГЭ Профиль",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен tasks в ЕГЭ Профиль",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен useful_files в ЕГЭ Профиль",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен theory в ОГЭ",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен tasks в ОГЭ",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен useful_files в ОГЭ",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен theory в Школьная программа",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен tasks в Школьная программа",
+      "status": "passed"
+    },
+    {
+      "name": "Загружен useful_files в Школьная программа",
+      "status": "passed"
+    },
+    {
+      "name": "Всего загружено материалов: 12",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ База (тема ege_base_calculations)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ База (тема ege_base_calculations)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ База (тема ege_base_planimetry)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ База (тема ege_base_planimetry)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ Профиль (тема quiz_part1_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ Профиль (тема quiz_part1_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ Профиль (тема quiz_graphs)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ЕГЭ Профиль (тема quiz_graphs)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ОГЭ (тема oge_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ОГЭ (тема oge_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ОГЭ (тема oge_7)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в ОГЭ (тема oge_7)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в Школьная программа (тема school_9_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в Школьная программа (тема school_9_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в Школьная программа (тема school_10_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Квиз в Школьная программа (тема school_10_1)",
+      "status": "passed"
+    },
+    {
+      "name": "Всего создано квизов: 16",
+      "status": "passed"
+    },
+    {
+      "name": "Тестовый ученик добавлен",
+      "status": "passed"
+    },
+    {
+      "name": "Ссылка на Google Sheet сохранена",
+      "status": "passed"
+    },
+    {
+      "name": "Ссылка на Google Sheet получена",
+      "status": "passed"
+    },
+    {
+      "name": "Список учеников без ссылок получен",
+      "status": "passed"
+    },
+    {
+      "name": "ДЗ создано с ID: hw_1773563895.081225",
+      "status": "passed"
+    },
+    {
+      "name": "Файл прикреплен к ДЗ",
+      "status": "passed"
+    },
+    {
+      "name": "Ответ отправлен",
+      "status": "passed"
+    },
+    {
+      "name": "Ответ появился в списке на проверку",
+      "status": "passed"
+    },
+    {
+      "name": "Оценка выставлена",
+      "status": "passed"
+    },
+    {
+      "name": "ЕГЭ База: 4 материалов",
+      "status": "passed"
+    },
+    {
+      "name": "  → Материал 'Сборник задач ЕГЭ База' доступен",
+      "status": "passed"
+    },
+    {
+      "name": "ЕГЭ Профиль: 6 материалов",
+      "status": "passed"
+    },
+    {
+      "name": "  → Материал 'Шпора 19.pdf' доступен",
+      "status": "passed"
+    },
+    {
+      "name": "ОГЭ: 4 материалов",
+      "status": "passed"
+    },
+    {
+      "name": "  → Материал 'ОГЭ задачи по геометрии' доступен",
+      "status": "passed"
+    },
+    {
+      "name": "Школьная программа: 4 материалов",
+      "status": "passed"
+    },
+    {
+      "name": "  → Материал 'Шпаргалка для 5-11 классов' доступен",
+      "status": "passed"
+    },
+    {
+      "name": "ЕГЭ База: 2 тем, 5 вопросов",
+      "status": "passed"
+    },
+    {
+      "name": "ЕГЭ Профиль: 2 тем, 6 вопросов",
+      "status": "passed"
+    },
+    {
+      "name": "ОГЭ: 2 тем, 5 вопросов",
+      "status": "passed"
+    },
+    {
+      "name": "Школьная программа: 2 тем, 5 вопросов",
+      "status": "passed"
+    },
+    {
+      "name": "Всего вопросов в квизах: 21",
+      "status": "passed"
+    },
+    {
+      "name": "Ученик видит 1 ДЗ",
+      "status": "passed"
+    },
+    {
+      "name": "  → Найдено ДЗ: Тестовое домашнее задание",
+      "status": "passed"
+    },
+    {
+      "name": "     Оценка: 5",
+      "status": "passed"
+    },
+    {
+      "name": "Ученик имеет Google Sheet: https://docs.google.com/spreadsheets/d/1skHB6dcW0b...",
+      "status": "passed"
+    },
+    {
+      "name": "У ученика 1 записей прогресса",
+      "status": "passed"
+    },
+    {
+      "name": "  → ЕГЭ Профиль: ДЗ: Тестовое домашнее задание - 5",
+      "status": "passed"
+    },
+    {
+      "name": "👥 Учеников: 2",
+      "status": "passed"
+    },
+    {
+      "name": "📚 Материалов: 18",
+      "status": "passed"
+    },
+    {
+      "name": "📋 Домашних заданий: 2",
+      "status": "passed"
+    },
+    {
+      "name": "📝 Всего вопросов в квизах: 21",
+      "status": "passed"
+    },
+    {
+      "name": "Материал для удаления: Тестовый материал useful_files в Школьная программа",
+      "status": "passed"
+    },
+    {
+      "name": "Материал удален",
+      "status": "passed"
+    },
+    {
+      "name": "Материал исчез из списка",
+      "status": "passed"
+    },
+    {
+      "name": "Ученик переименован: Тестовый ученик → Тестовый_702",
+      "status": "passed"
+    },
+    {
+      "name": "Временный ученик добавлен",
+      "status": "passed"
+    },
+    {
+      "name": "Временный ученик удален",
+      "status": "passed"
+    },
+    {
+      "name": "Ученик не найден в базе",
+      "status": "passed"
+    }
+  ]
+}
