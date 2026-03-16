@@ -376,9 +376,8 @@ def get_teacher_main_keyboard():
         [KeyboardButton("📤 Загрузить материал")],
         [KeyboardButton("📝 Создать карточки")],
         [KeyboardButton("🗑 Управление файлами")],
-        [KeyboardButton("📋 Создать ДЗ"), KeyboardButton("📝 Заполнить прогресс")],
+        [KeyboardButton("📋 Создать ДЗ"), KeyboardButton("✅ Проверить ДЗ")],
         [KeyboardButton("👥 Мои ученики"), KeyboardButton("📊 Google Sheets")],
-        [KeyboardButton("✅ Проверить ДЗ")],
         [KeyboardButton("👨‍🏫 Выйти из режима учителя")]
     ]
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)

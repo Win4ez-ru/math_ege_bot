@@ -89,8 +89,8 @@ async def handle_teacher_message(update: Update, context: ContextTypes.DEFAULT_T
         await start_homework_creation(update, context)
         return
     
-    elif text == "📝 Заполнить прогресс":
-        await start_progress(update, context)
+    elif text == "✅ Проверить ДЗ":
+        await check_homework(update, context)
         return
     
     elif text == "👥 Мои ученики":
@@ -103,10 +103,6 @@ async def handle_teacher_message(update: Update, context: ContextTypes.DEFAULT_T
 
     elif text == "🗑 Управление файлами":
         await show_file_management(update, context)
-        return
-    
-    elif text == "✅ Проверить ДЗ":
-        await check_homework(update, context)
         return
     
     # === ОБРАБОТКА СОСТОЯНИЙ УЧЕНИКОВ ===

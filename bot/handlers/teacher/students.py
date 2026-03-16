@@ -19,7 +19,7 @@ async def show_students_list(update: Update, context: ContextTypes.DEFAULT_TYPE)
         return
     
     # Формируем сообщение со списком учеников
-    response = "👥 **Список учеников:**\n\n"
+    response = "👥 Список учеников:\n\n"  # Убрали **
     for i, student in enumerate(students, 1):
         # Получаем имя для отображения
         display_name = student.get('note') or student.get('first_name', 'Без имени')
@@ -32,31 +32,33 @@ async def show_students_list(update: Update, context: ContextTypes.DEFAULT_TYPE)
         # Добавляем ID
         response += f"   🆔 {student.get('id', 'Нет ID')}\n"
         
-        # Добавляем дату регистрации если есть
-        if student.get('added_at'):
-            date_str = student['added_at'][:10] if len(student['added_at']) > 10 else student['added_at']
-            response += f"   📅 Зарегистрирован: {date_str}\n"
+        # Добавляем информацию о Google Sheet если есть
+        if student.get('sheet_url'):
+            response += f"   📊 Есть Google Sheet\n"
         
         response += "\n"
     
     # Добавляем статистику
-    response += f"📊 **Всего учеников: {len(students)}**"
+    students_with_sheet = sum(1 for s in students if s.get('sheet_url'))
+    response += f"📊 Всего учеников: {len(students)}\n"
+    response += f"📊 С Google Sheets: {students_with_sheet}"
     
     # Добавляем кнопки для управления
     keyboard = [
         [KeyboardButton("❌ Удалить ученика")],
         [KeyboardButton("✏️ Переименовать ученика")],
+        [KeyboardButton("📊 Управление Google Sheets")],
         [KeyboardButton("« Назад")]
     ]
     
     await update.message.reply_text(
         response,
-        parse_mode="Markdown",
+        # parse_mode="Markdown",  # Закомментировали или удалили
         reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     )
     
     context.user_data["teacher_state"] = "students_main_menu"
-    
+
 async def show_students_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Показать меню управления учениками"""
     students = db.get_students()
@@ -75,13 +77,12 @@ async def show_students_menu(update: Update, context: ContextTypes.DEFAULT_TYPE)
     ]
     
     await update.message.reply_text(
-        "👥 **Управление учениками**\n\n"
+        "👥 Управление учениками\n\n"  # Убрали **
         "Выберите действие:",
-        parse_mode="Markdown",
+        # parse_mode="Markdown",  # Закомментировали
         reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     )
     context.user_data["teacher_state"] = "students_main_menu"
-
 
 async def handle_students_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Обработка выбора в меню учеников"""
@@ -174,12 +175,12 @@ async def handle_student_for_delete(update: Update, context: ContextTypes.DEFAUL
             context.user_data["student_to_delete"] = selected_student
             
             await update.message.reply_text(
-                f"❓ **Подтверждение удаления**\n\n"
+                f"❓ Подтверждение удаления\n\n"
                 f"Ученик: {student_name}\n"
                 f"ID: {selected_student['id']}\n\n"
                 f"Вы уверены, что хотите удалить этого ученика?\n"
                 f"Все его данные (прогресс, ответы на ДЗ) будут потеряны!",
-                parse_mode="Markdown",
+                # parse_mode="Markdown",  # Убрали Markdown
                 reply_markup=ReplyKeyboardMarkup([
                     [KeyboardButton("✅ Да, удалить")],
                     [KeyboardButton("❌ Нет, отмена")]
@@ -190,7 +191,6 @@ async def handle_student_for_delete(update: Update, context: ContextTypes.DEFAUL
             await update.message.reply_text("Ученик не найден")
     else:
         await update.message.reply_text("Выберите ученика из списка")
-
 
 async def confirm_student_deletion(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Подтверждение удаления ученика"""
@@ -227,7 +227,6 @@ async def confirm_student_deletion(update: Update, context: ContextTypes.DEFAULT
     elif text == "« Назад":
         context.user_data.pop("student_to_delete", None)
         await show_students_menu(update, context)
-
 
 # ========== ПЕРЕИМЕНОВАНИЕ ==========
 
