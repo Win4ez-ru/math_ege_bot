@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import logging
+from keep_alive import keep_alive
 from telegram import Update
 from telegram.ext import (
     Application, CommandHandler, MessageHandler,
@@ -19,6 +20,8 @@ from bot.handlers.teacher_quiz_creator import (
 )
 from bot.handlers.quiz_player import handle_quiz_answer
 from database.db_manager import db
+
+keep_alive()
 
 # Настройка логирования
 logging.basicConfig(
