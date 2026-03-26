@@ -87,9 +87,10 @@ class Database:
                 {"id": "ege_profile_18", "name": "⚙️ Параметр (№18)", "part": 2, "order": 15, "icon": "⚙️"},
                 {"id": "ege_profile_19", "name": "🔢 Свойства чисел (№19)", "part": 2, "order": 16, "icon": "🔢"}
             ],
+            
             "ege_base": [
-                # Алгебра
-                {"id": "ege_base_calculations", "name": "🔢 Вычисления (2, 3, 14, 16)", "category": "algebra", "order": 1, "icon": "🧮"},
+                # Арифметика и вычисления
+                {"id": "ege_base_calculations", "name": "🧮 Вычисления (2, 3, 14, 16)", "category": "algebra", "order": 1, "icon": "🧮"},
                 {"id": "ege_base_everyday", "name": "💰 Житейская математика (1, 6, 15)", "category": "algebra", "order": 2, "icon": "💰"},
                 {"id": "ege_base_derivative", "name": "📈 Производная (7)", "category": "algebra", "order": 3, "icon": "📈"},
                 {"id": "ege_base_probability", "name": "🎲 Вероятность и логика (5, 21)", "category": "algebra", "order": 4, "icon": "🎲"},
@@ -99,7 +100,8 @@ class Database:
                 # Геометрия
                 {"id": "ege_base_planimetry", "name": "📏 Планиметрия (8, 9, 12)", "category": "geometry", "order": 7, "icon": "📏"},
                 {"id": "ege_base_stereometry", "name": "🧊 Стереометрия (11, 13)", "category": "geometry", "order": 8, "icon": "🧊"},
-            ]
+            ],
+            
             "oge": [
                 {"id": "oge_1_5", "name": "1-5", "order": 1, "icon": "1️⃣"},
                 {"id": "oge_6_8", "name": "Числа и вычисления (6-8)", "order": 2, "icon": "🔢"},
@@ -111,7 +113,8 @@ class Database:
                 {"id": "oge_20_21", "name": "Уравнения, неравенства и текстовые задачи (20-21)", "order": 8, "icon": "📝"},
                 {"id": "oge_22_23", "name": "Функции и геометрия (22-23)", "order": 9, "icon": "📊"},
                 {"id": "oge_24_25", "name": "Сложные задачи (24-25)", "order": 10, "icon": "⭐"},
-            ]
+            ],
+            
             "school": [
                 # 5-6 классы
                 {"id": "school_5_6_algebra", "name": "🔢 Алгебра (5-6)", "class": 56, "category": "algebra", "order": 1, "icon": "5️⃣6️⃣"},
