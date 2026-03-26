@@ -336,52 +336,66 @@ async def handle_quiz_main_menu(update: Update, context: ContextTypes.DEFAULT_TY
         context.user_data["student_state"] = "showing_categories"
         return
     
-    # Обработка для разных разделов
     if section_id == "ege_profile":
         await handle_ege_profile_quiz(update, context, text)
     
     elif section_id == "ege_base":
-        if text in ["🔢 Алгебра", "📐 Геометрия"]:
-            category_name = text[2:]
+        if text in ["🔢 Арифметика и вычисления", "📐 Геометрия"]:
+            category_name = text
             context.user_data["quiz_category"] = category_name
             
-            await update.message.reply_text(
-                f"{text}\n\nВыберите тему:",
-                parse_mode="Markdown",
-                reply_markup=get_quiz_category_topics_keyboard(section_id, category_name)
-            )
-            context.user_data["student_state"] = "quiz_category_topics"
+            config = get_section_config(section_id)
+            quiz_config = config.get("quiz_config", {})
+            categories = quiz_config.get("categories", [])
+            
+            for cat in categories:
+                if cat["name"] == category_name:
+                    topics = cat.get("topics", [])
+                    keyboard = []
+                    row = []
+                    for topic in topics:
+                        row.append(KeyboardButton(topic["name"]))
+                        if len(row) == 2:
+                            keyboard.append(row)
+                            row = []
+                    if row:
+                        keyboard.append(row)
+                    keyboard.append([KeyboardButton("« Назад")])
+                    
+                    await update.message.reply_text(
+                        f"{text}\n\nВыберите тему:",
+                        parse_mode="Markdown",
+                        reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+                    )
+                    context.user_data["student_state"] = "quiz_category_topics"
+                    return
     
     elif section_id == "school":
-        class_map = {
-            "5️⃣6️⃣ 5-6 классы": "5-6 классы",
-            "7️⃣8️⃣ 7-8 классы": "7-8 классы",
-            "9️⃣ 9 класс": "9 класс",
-            "🔟1️⃣1️⃣ 10-11 классы": "10-11 классы"
-        }
-        
-        if text in class_map:
-            context.user_data["quiz_class"] = class_map[text]
+        if text in ["5️⃣6️⃣ 5-6 классы", "7️⃣8️⃣ 7-8 классы"]:
+            context.user_data["quiz_class"] = text
+            
+            keyboard = [
+                [KeyboardButton("🔢 Алгебра")],
+                [KeyboardButton("📐 Геометрия")],
+                [KeyboardButton("« Назад")]
+            ]
             
             await update.message.reply_text(
                 f"{text}\n\nВыберите категорию:",
                 parse_mode="Markdown",
-                reply_markup=get_quiz_category_topics_keyboard(section_id, class_map[text])
+                reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
             )
             context.user_data["student_state"] = "quiz_school_category"
     
     elif section_id == "oge":
-        topic_map = {
-            "🔢 Числа и вычисления": "oge_1",
-            "🔣 Алгебраические выражения": "oge_2",
-            "⚖️ Уравнения и неравенства": "oge_3",
-            "📈 Функции и графики": "oge_4",
-            "📐 Геометрия": "oge_7",
-        }
+        config = get_section_config(section_id)
+        quiz_config = config.get("quiz_config", {})
+        topics = quiz_config.get("topics", [])
         
-        if text in topic_map:
-            topic_id = topic_map[text]
-            await quiz_player.start_quiz(update, context, section_id, topic_id)
+        for topic in topics:
+            if text == topic["name"]:
+                await quiz_player.start_quiz(update, context, section_id, topic["id"])
+                return
 
 
 async def handle_ege_profile_quiz(update: Update, context: ContextTypes.DEFAULT_TYPE, text):
@@ -488,15 +502,20 @@ async def handle_quiz_school_category(update: Update, context: ContextTypes.DEFA
         return
     
     category_name = text[2:] if len(text) > 2 else text
-    context.user_data["quiz_school_category"] = category_name
     
-    await update.message.reply_text(
-        f"{text}\n\nВыберите тему:",
-        parse_mode="Markdown",
-        reply_markup=get_school_topic_keyboard(section["id"], quiz_class, category_name)
-    )
-    context.user_data["student_state"] = "quiz_topic"
-
+    # Определяем ID темы
+    if "5-6" in quiz_class:
+        if category_name == "Алгебра":
+            topic_id = "school_5_6_algebra"
+        else:
+            topic_id = "school_5_6_geometry"
+    else:  # 7-8 классы
+        if category_name == "Алгебра":
+            topic_id = "school_7_8_algebra"
+        else:
+            topic_id = "school_7_8_geometry"
+    
+    await quiz_player.start_quiz(update, context, section["id"], topic_id)
 
 async def handle_quiz_topic(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Обработка выбора конкретной темы для школы"""
