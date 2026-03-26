@@ -42,15 +42,15 @@ EGE_BASE_CONFIG = {
         "type": "by_category",
         "categories": [
             {
-                "name": "Алгебра",
+                "name": "Арифметика и вычисления",
                 "icon": "🔢",
                 "topics": [
-                    {"id": "ege_base_text", "name": "📝 Текстовые задачи (20)", "icon": "📝"},
-                    {"id": "ege_base_derivative", "name": "📈 Производная (7)", "icon": "📈"},
-                    {"id": "ege_base_probability", "name": "🎲 Вероятность (5, 21)", "icon": "🎲"},
-                    {"id": "ege_base_everyday", "name": "💰 Житейская математика (1, 6, 15)", "icon": "💰"},
-                    {"id": "ege_base_equations", "name": "⚖️ Уравнения (17, 18)", "icon": "⚖️"},
                     {"id": "ege_base_calculations", "name": "🧮 Вычисления (2, 3, 14, 16)", "icon": "🧮"},
+                    {"id": "ege_base_everyday", "name": "💰 Житейская математика (1, 6, 15)", "icon": "💰"},
+                    {"id": "ege_base_derivative", "name": "📈 Производная (7)", "icon": "📈"},
+                    {"id": "ege_base_probability", "name": "🎲 Вероятность и логика (5, 21)", "icon": "🎲"},
+                    {"id": "ege_base_equations", "name": "⚖️ Уравнения и неравенства (17, 18)", "icon": "⚖️"},
+                    {"id": "ege_base_text", "name": "📝 Текстовые задачи (20)", "icon": "📝"},
                 ]
             },
             {
@@ -73,25 +73,16 @@ OGE_CONFIG = {
     "quiz_config": {
         "type": "simple",
         "topics": [
-            {"id": "oge_1", "name": "Числа и вычисления", "icon": "🔢"},
-            {"id": "oge_2", "name": "Алгебраические выражения", "icon": "🔣"},
-            {"id": "oge_3", "name": "Уравнения и неравенства", "icon": "⚖️"},
-            {"id": "oge_4", "name": "Функции и графики", "icon": "📈"},
-            {"id": "oge_5", "name": "Последовательности", "icon": "➡️"},
-            {"id": "oge_6", "name": "Вероятность", "icon": "🎲"},
-            {"id": "oge_7", "name": "Геометрия (планиметрия)", "icon": "📐"},
-            {"id": "oge_8", "name": "Геометрия (окружность)", "icon": "⭕"},
-            {"id": "oge_9", "name": "Геометрия (векторы)", "icon": "➡️"},
-            {"id": "oge_10", "name": "Геометрия (площади)", "icon": "📏"},
-            {"id": "oge_11", "name": "Текстовые задачи", "icon": "📝"},
-            {"id": "oge_12", "name": "Анализ данных", "icon": "📊"},
-            {"id": "oge_13", "name": "Практические задачи", "icon": "🔧"},
-            {"id": "oge_14", "name": "Неравенства", "icon": "≷"},
-            {"id": "oge_15", "name": "Стереометрия", "icon": "🧊"},
-            {"id": "oge_16", "name": "Тригонометрия", "icon": "📐"},
-            {"id": "oge_17", "name": "Производная", "icon": "📈"},
-            {"id": "oge_18", "name": "Сложные задачи", "icon": "⭐"},
-            {"id": "oge_19", "name": "Логические задачи", "icon": "🧠"},
+            {"id": "oge_1_5", "name": "1-5", "icon": "1️⃣"},
+            {"id": "oge_6_8", "name": "Числа и вычисления (6-8)", "icon": "🔢"},
+            {"id": "oge_8_9", "name": "Алгебраические выражения и уравнения (8-9)", "icon": "🔣"},
+            {"id": "oge_10_11", "name": "Функции и вероятности (10-11)", "icon": "📈"},
+            {"id": "oge_13_14", "name": "Неравенства и прогрессии (13-14)", "icon": "≷"},
+            {"id": "oge_15_16", "name": "Треугольники и окружности (15-16)", "icon": "📐"},
+            {"id": "oge_17_18", "name": "Четырехугольники и фигуры на решетке (17-18)", "icon": "🔷"},
+            {"id": "oge_20_21", "name": "Уравнения, неравенства и текстовые задачи (20-21)", "icon": "📝"},
+            {"id": "oge_22_23", "name": "Функции и геометрия (22-23)", "icon": "📊"},
+            {"id": "oge_24_25", "name": "Сложные задачи (24-25)", "icon": "⭐"},
         ]
     }
 }
@@ -105,101 +96,23 @@ SCHOOL_CONFIG = {
         "type": "by_class_with_categories",
         "classes": [
             {
-                "class": "5-6",
                 "name": "5-6 классы",
                 "icon": "5️⃣6️⃣",
                 "categories": [
-                    {
-                        "name": "Алгебра",
-                        "icon": "🔢",
-                        "topics": [
-                            {"id": "school_5_algebra", "name": "Натуральные числа", "icon": "5️⃣"},
-                            {"id": "school_5_equations", "name": "Уравнения", "icon": "⚖️"},
-                            {"id": "school_6_algebra", "name": "Дроби", "icon": "6️⃣"},
-                            {"id": "school_6_equations", "name": "Пропорции", "icon": "⚖️"},
-                        ]
-                    },
-                    {
-                        "name": "Геометрия",
-                        "icon": "📐",
-                        "topics": [
-                            {"id": "school_5_geometry", "name": "Простейшие фигуры", "icon": "📏"},
-                            {"id": "school_6_geometry", "name": "Площади", "icon": "📐"},
-                        ]
-                    }
+                    {"name": "Алгебра", "icon": "🔢", 
+                     "topics": [{"id": "school_5_6_algebra", "name": "🔢 Алгебра (5-6)", "icon": "5️⃣6️⃣"}]},
+                    {"name": "Геометрия", "icon": "📐",
+                     "topics": [{"id": "school_5_6_geometry", "name": "📐 Геометрия (5-6)", "icon": "📐"}]}
                 ]
             },
             {
-                "class": "7-8",
                 "name": "7-8 классы",
                 "icon": "7️⃣8️⃣",
                 "categories": [
-                    {
-                        "name": "Алгебра",
-                        "icon": "🔢",
-                        "topics": [
-                            {"id": "school_7_algebra", "name": "Формулы сокращенного умножения", "icon": "🔣"},
-                            {"id": "school_7_equations", "name": "Системы уравнений", "icon": "⚖️"},
-                            {"id": "school_8_algebra", "name": "Квадратные уравнения", "icon": "⚖️"},
-                            {"id": "school_8_functions", "name": "Функции", "icon": "📈"},
-                        ]
-                    },
-                    {
-                        "name": "Геометрия",
-                        "icon": "📐",
-                        "topics": [
-                            {"id": "school_7_geometry", "name": "Треугольники", "icon": "📐"},
-                            {"id": "school_8_geometry", "name": "Четырехугольники", "icon": "📏"},
-                            {"id": "school_8_circle", "name": "Окружность", "icon": "⭕"},
-                        ]
-                    }
-                ]
-            },
-            {
-                "class": "9",
-                "name": "9 класс",
-                "icon": "9️⃣",
-                "categories": [
-                    {
-                        "name": "Алгебра",
-                        "icon": "🔢",
-                        "topics": [
-                            {"id": "school_9_algebra", "name": "Прогрессии", "icon": "➡️"},
-                            {"id": "school_9_equations", "name": "Неравенства", "icon": "≷"},
-                        ]
-                    },
-                    {
-                        "name": "Геометрия",
-                        "icon": "📐",
-                        "topics": [
-                            {"id": "school_9_geometry", "name": "Векторы", "icon": "➡️"},
-                            {"id": "school_9_trigonometry", "name": "Тригонометрия", "icon": "📐"},
-                        ]
-                    }
-                ]
-            },
-            {
-                "class": "10-11",
-                "name": "10-11 классы",
-                "icon": "🔟1️⃣1️⃣",
-                "categories": [
-                    {
-                        "name": "Алгебра",
-                        "icon": "🔢",
-                        "topics": [
-                            {"id": "school_10_algebra", "name": "Степени", "icon": "🔢"},
-                            {"id": "school_11_algebra", "name": "Логарифмы", "icon": "📊"},
-                            {"id": "school_11_derivatives", "name": "Производная", "icon": "📈"},
-                        ]
-                    },
-                    {
-                        "name": "Геометрия",
-                        "icon": "📐",
-                        "topics": [
-                            {"id": "school_10_geometry", "name": "Стереометрия", "icon": "🧊"},
-                            {"id": "school_11_geometry", "name": "Объемы", "icon": "🧊"},
-                        ]
-                    }
+                    {"name": "Алгебра", "icon": "🔢",
+                     "topics": [{"id": "school_7_8_algebra", "name": "🔢 Алгебра (7-8)", "icon": "7️⃣8️⃣"}]},
+                    {"name": "Геометрия", "icon": "📐",
+                     "topics": [{"id": "school_7_8_geometry", "name": "📐 Геометрия (7-8)", "icon": "📐"}]}
                 ]
             }
         ]
