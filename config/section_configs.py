@@ -4,35 +4,6 @@
 
 # ========== КОНФИГУРАЦИЯ РАЗДЕЛОВ ==========
 
-# ЕГЭ Профиль
-EGE_PROFILE_CONFIG = {
-    "id": "ege_profile",
-    "name": "ЕГЭ Профиль",
-    "icon": "📈",
-    "quiz_config": {
-        "type": "complex",
-        "has_first_part": True,
-        "first_part_topics": [
-            {"id": "quiz_part1_1", "name": "1️⃣ Задание 1 (Планиметрия)", "icon": "📐"},
-            {"id": "quiz_part1_2", "name": "2️⃣ Задание 2 (Векторы)", "icon": "➡️"},
-            {"id": "quiz_part1_3", "name": "3️⃣ Задание 3 (Стереометрия)", "icon": "🧊"},
-            {"id": "quiz_part1_4", "name": "4️⃣ Задание 4-5 (Вероятность)", "icon": "🎲"},
-            {"id": "quiz_part1_6", "name": "5️⃣ Задание 6 (Уравнения)", "icon": "⚖️"},
-            {"id": "quiz_part1_7", "name": "6️⃣ Задание 7 (Вычисления)", "icon": "🧮"},
-            {"id": "quiz_part1_8", "name": "7️⃣ Задание 8 (Производная)", "icon": "📈"},
-            {"id": "quiz_part1_9", "name": "8️⃣ Задание 9-10 (Текстовые)", "icon": "📝"},
-            {"id": "quiz_part1_11", "name": "9️⃣ Задание 11 (Графики)", "icon": "📊"},
-            {"id": "quiz_part1_12", "name": "🔟 Задание 12 (Производная)", "icon": "📉"},
-        ],
-        "separate_topics": [
-            {"id": "quiz_graphs", "name": "📈 Графики функций", "icon": "📈"},
-            {"id": "quiz_trigonometry", "name": "📐 Тригонометрия", "icon": "📐"},
-            {"id": "quiz_planimetry", "name": "📏 Планиметрия", "icon": "📏"},
-            {"id": "quiz_stereometry", "name": "🧊 Стереометрия", "icon": "🧊"},
-        ]
-    }
-}
-
 # ЕГЭ База
 EGE_BASE_CONFIG = {
     "id": "ege_base",
@@ -115,6 +86,35 @@ SCHOOL_CONFIG = {
                      "topics": [{"id": "school_7_8_geometry", "name": "📐 Геометрия (7-8)", "icon": "📐"}]}
                 ]
             }
+        ]
+    }
+}
+
+# ЕГЭ Профиль (оставляем как есть)
+EGE_PROFILE_CONFIG = {
+    "id": "ege_profile",
+    "name": "ЕГЭ Профиль",
+    "icon": "📈",
+    "quiz_config": {
+        "type": "complex",
+        "has_first_part": True,
+        "first_part_topics": [
+            {"id": "quiz_part1_1", "name": "1️⃣ Задание 1 (Планиметрия)", "icon": "📐"},
+            {"id": "quiz_part1_2", "name": "2️⃣ Задание 2 (Векторы)", "icon": "➡️"},
+            {"id": "quiz_part1_3", "name": "3️⃣ Задание 3 (Стереометрия)", "icon": "🧊"},
+            {"id": "quiz_part1_4", "name": "4️⃣ Задание 4-5 (Вероятность)", "icon": "🎲"},
+            {"id": "quiz_part1_6", "name": "5️⃣ Задание 6 (Уравнения)", "icon": "⚖️"},
+            {"id": "quiz_part1_7", "name": "6️⃣ Задание 7 (Вычисления)", "icon": "🧮"},
+            {"id": "quiz_part1_8", "name": "7️⃣ Задание 8 (Производная)", "icon": "📈"},
+            {"id": "quiz_part1_9", "name": "8️⃣ Задание 9-10 (Текстовые)", "icon": "📝"},
+            {"id": "quiz_part1_11", "name": "9️⃣ Задание 11 (Графики)", "icon": "📊"},
+            {"id": "quiz_part1_12", "name": "🔟 Задание 12 (Производная)", "icon": "📉"},
+        ],
+        "separate_topics": [
+            {"id": "quiz_graphs", "name": "📈 Графики функций", "icon": "📈"},
+            {"id": "quiz_trigonometry", "name": "📐 Тригонометрия", "icon": "📐"},
+            {"id": "quiz_planimetry", "name": "📏 Планиметрия", "icon": "📏"},
+            {"id": "quiz_stereometry", "name": "🧊 Стереометрия", "icon": "🧊"},
         ]
     }
 }
