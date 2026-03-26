@@ -77,25 +77,23 @@ async def select_topic(update: Update, context: ContextTypes.DEFAULT_TYPE):
     section_id = context.user_data["quiz_creator"]["section_id"]
     
     if text == "« Назад":
-        # Возвращаемся к выбору раздела
+        from bot.keyboards import get_sections_keyboard
         await update.message.reply_text(
             "Выберите раздел:",
             reply_markup=get_sections_keyboard()
         )
         return SELECT_SECTION
     
-    # === ЕГЭ ПРОФИЛЬ ===
+    # ==================== ЕГЭ ПРОФИЛЬ ====================
     if section_id == "ege_profile":
         # Обработка выбора "Первая часть"
         if text == "1️⃣ Первая часть (задания 1-12)":
             context.user_data["quiz_creator"]["quiz_category"] = "first_part"
             
-            # Получаем список заданий из конфига
             config = get_section_config(section_id)
             quiz_config = config.get("quiz_config", {})
             topics = quiz_config.get("first_part_topics", [])
             
-            # Создаем клавиатуру с заданиями
             keyboard = []
             row = []
             for topic in topics:
@@ -146,28 +144,24 @@ async def select_topic(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 await ask_question_text(update, context, user_id)
                 return INPUT_QUESTION
     
-    # === ЕГЭ БАЗА ===
+    # ==================== ЕГЭ БАЗА ====================
     elif section_id == "ege_base":
-        if text in ["🔢 Алгебра", "📐 Геометрия"]:
-            # Сохраняем категорию
-            category_name = text[2:]  # убираем иконку
-            context.user_data["quiz_creator"]["quiz_category"] = category_name
+        # Выбор категории (Арифметика и вычисления / Геометрия)
+        if text in ["🔢 Арифметика и вычисления", "📐 Геометрия"]:
+            context.user_data["quiz_creator"]["quiz_category"] = text
             
-            # Получаем темы для этой категории
+            # Получаем темы для выбранной категории
             config = get_section_config(section_id)
             quiz_config = config.get("quiz_config", {})
             categories = quiz_config.get("categories", [])
             
             for cat in categories:
-                if cat["name"] == category_name:
+                if cat["name"] == text:
                     topics = cat.get("topics", [])
-                    
-                    # Создаем клавиатуру с темами
                     keyboard = []
                     row = []
                     for topic in topics:
-                        btn_text = f"{topic.get('icon', '📌')} {topic['name']}"
-                        row.append(KeyboardButton(btn_text))
+                        row.append(KeyboardButton(topic["name"]))
                         if len(row) == 2:
                             keyboard.append(row)
                             row = []
@@ -182,123 +176,79 @@ async def select_topic(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     )
                     return SELECT_TOPIC
         
-        # Обработка выбора конкретной темы из категории
-        elif "quiz_category" in context.user_data["quiz_creator"]:
-            config = get_section_config(section_id)
-            quiz_config = config.get("quiz_config", {})
-            categories = quiz_config.get("categories", [])
-            category_name = context.user_data["quiz_creator"]["quiz_category"]
-            
-            for cat in categories:
-                if cat["name"] == category_name:
-                    for topic in cat.get("topics", []):
-                        if topic["name"] in text or topic['name'].split()[1] in text:
-                            context.user_data["quiz_creator"]["topic_id"] = topic["id"]
-                            await ask_question_text(update, context, user_id)
-                            return INPUT_QUESTION
-    
-    # === ШКОЛЬНАЯ ПРОГРАММА ===
-    elif section_id == "school":
-        if text in ["5️⃣6️⃣ 5-6 классы", "7️⃣8️⃣ 7-8 классы", "9️⃣ 9 класс", "🔟1️⃣1️⃣ 10-11 классы"]:
-            # Сохраняем класс
-            class_map = {
-                "5️⃣6️⃣ 5-6 классы": "5-6 классы",
-                "7️⃣8️⃣ 7-8 классы": "7-8 классы",
-                "9️⃣ 9 класс": "9 класс",
-                "🔟1️⃣1️⃣ 10-11 классы": "10-11 классы"
-            }
-            context.user_data["quiz_creator"]["quiz_class"] = class_map[text]
-            
-            # Получаем категории для этого класса
-            config = get_section_config(section_id)
-            quiz_config = config.get("quiz_config", {})
-            classes = quiz_config.get("classes", [])
-            
-            for cls in classes:
-                if cls["name"] == class_map[text]:
-                    categories = cls.get("categories", [])
-                    
-                    # Создаем клавиатуру с категориями
-                    keyboard = []
-                    for cat in categories:
-                        btn_text = f"{cat['icon']} {cat['name']}"
-                        keyboard.append([KeyboardButton(btn_text)])
-                    keyboard.append([KeyboardButton("« Назад")])
-                    
-                    await update.message.reply_text(
-                        f"{text}\n\nВыберите категорию:",
-                        parse_mode="Markdown",
-                        reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
-                    )
-                    return SELECT_TOPIC
-        
-        # Выбор категории (Алгебра/Геометрия)
-        elif "quiz_class" in context.user_data["quiz_creator"] and "quiz_category" not in context.user_data["quiz_creator"]:
-            if text in ["🔢 Алгебра", "📐 Геометрия"]:
-                context.user_data["quiz_creator"]["quiz_category"] = text[2:]
-                
-                # Получаем темы для этой категории
-                config = get_section_config(section_id)
-                quiz_config = config.get("quiz_config", {})
-                classes = quiz_config.get("classes", [])
-                class_name = context.user_data["quiz_creator"]["quiz_class"]
-                category_name = text[2:]
-                
-                for cls in classes:
-                    if cls["name"] == class_name:
-                        for cat in cls.get("categories", []):
-                            if cat["name"] == category_name:
-                                topics = cat.get("topics", [])
-                                
-                                # Создаем клавиатуру с темами
-                                keyboard = []
-                                row = []
-                                for topic in topics:
-                                    btn_text = f"{topic.get('icon', '📌')} {topic['name']}"
-                                    row.append(KeyboardButton(btn_text))
-                                    if len(row) == 2:
-                                        keyboard.append(row)
-                                        row = []
-                                if row:
-                                    keyboard.append(row)
-                                keyboard.append([KeyboardButton("« Назад")])
-                                
-                                await update.message.reply_text(
-                                    f"{text}\n\nВыберите тему:",
-                                    parse_mode="Markdown",
-                                    reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
-                                )
-                                return SELECT_TOPIC
-        
-        # Выбор конкретной темы
-        elif "quiz_class" in context.user_data["quiz_creator"] and "quiz_category" in context.user_data["quiz_creator"]:
-            config = get_section_config(section_id)
-            quiz_config = config.get("quiz_config", {})
-            classes = quiz_config.get("classes", [])
-            class_name = context.user_data["quiz_creator"]["quiz_class"]
-            category_name = context.user_data["quiz_creator"]["quiz_category"]
-            
-            for cls in classes:
-                if cls["name"] == class_name:
-                    for cat in cls.get("categories", []):
-                        if cat["name"] == category_name:
-                            for topic in cat.get("topics", []):
-                                if topic["name"] in text:
-                                    context.user_data["quiz_creator"]["topic_id"] = topic["id"]
-                                    await ask_question_text(update, context, user_id)
-                                    return INPUT_QUESTION
-    
-    # === ОГЭ ===
-    elif section_id == "oge":
+        # Обработка выбора конкретной темы
         topic_map = {
-            "🔢 Числа и вычисления": "oge_1",
-            "🔣 Алгебраические выражения": "oge_2",
-            "⚖️ Уравнения и неравенства": "oge_3",
-            "📈 Функции и графики": "oge_4",
-            "📐 Геометрия": "oge_7",
+            "🧮 Вычисления (2, 3, 14, 16)": "ege_base_calculations",
+            "💰 Житейская математика (1, 6, 15)": "ege_base_everyday",
+            "📈 Производная (7)": "ege_base_derivative",
+            "🎲 Вероятность и логика (5, 21)": "ege_base_probability",
+            "⚖️ Уравнения и неравенства (17, 18)": "ege_base_equations",
+            "📝 Текстовые задачи (20)": "ege_base_text",
+            "📏 Планиметрия (8, 9, 12)": "ege_base_planimetry",
+            "🧊 Стереометрия (11, 13)": "ege_base_stereometry",
         }
         if text in topic_map:
             context.user_data["quiz_creator"]["topic_id"] = topic_map[text]
+            await ask_question_text(update, context, user_id)
+            return INPUT_QUESTION
+    
+    # ==================== ОГЭ ====================
+    elif section_id == "oge":
+        topic_map = {
+            "1-5": "oge_1_5",
+            "Числа и вычисления (6-8)": "oge_6_8",
+            "Алгебраические выражения и уравнения (8-9)": "oge_8_9",
+            "Функции и вероятности (10-11)": "oge_10_11",
+            "Неравенства и прогрессии (13-14)": "oge_13_14",
+            "Треугольники и окружности (15-16)": "oge_15_16",
+            "Четырехугольники и фигуры на решетке (17-18)": "oge_17_18",
+            "Уравнения, неравенства и текстовые задачи (20-21)": "oge_20_21",
+            "Функции и геометрия (22-23)": "oge_22_23",
+            "Сложные задачи (24-25)": "oge_24_25",
+        }
+        if text in topic_map:
+            context.user_data["quiz_creator"]["topic_id"] = topic_map[text]
+            await ask_question_text(update, context, user_id)
+            return INPUT_QUESTION
+    
+    # ==================== ШКОЛЬНАЯ ПРОГРАММА ====================
+    elif section_id == "school":
+        # Выбор класса
+        if text in ["5️⃣6️⃣ 5-6 классы", "7️⃣8️⃣ 7-8 классы"]:
+            context.user_data["quiz_creator"]["quiz_class"] = text
+            
+            # Показываем категории (Алгебра / Геометрия)
+            keyboard = [
+                [KeyboardButton("🔢 Алгебра")],
+                [KeyboardButton("📐 Геометрия")],
+                [KeyboardButton("« Назад")]
+            ]
+            
+            await update.message.reply_text(
+                f"{text}\n\nВыберите категорию:",
+                parse_mode="Markdown",
+                reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+            )
+            return SELECT_TOPIC
+        
+        # Выбор категории (Алгебра / Геометрия)
+        elif text in ["🔢 Алгебра", "📐 Геометрия"]:
+            quiz_class = context.user_data["quiz_creator"].get("quiz_class", "")
+            category = text[2:]  # убираем эмодзи
+            
+            # Определяем ID темы
+            if "5-6" in quiz_class:
+                if category == "Алгебра":
+                    topic_id = "school_5_6_algebra"
+                else:
+                    topic_id = "school_5_6_geometry"
+            else:  # 7-8 классы
+                if category == "Алгебра":
+                    topic_id = "school_7_8_algebra"
+                else:
+                    topic_id = "school_7_8_geometry"
+            
+            context.user_data["quiz_creator"]["topic_id"] = topic_id
             await ask_question_text(update, context, user_id)
             return INPUT_QUESTION
     
