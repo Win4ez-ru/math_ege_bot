@@ -156,21 +156,8 @@ def get_topics_keyboard(section_id):
 # ========== КЛАВИАТУРЫ ДЛЯ КАРТОЧЕК С ЗАДАЧАМИ ==========
 
 def get_quiz_section_menu(section_id):
-    """
-    Получить меню карточек для конкретного раздела
-    
-    Args:
-        section_id (str): ID раздела
-        
-    Returns:
-        ReplyKeyboardMarkup: Клавиатура для выбора карточек
-    """
-    config = get_section_config(section_id)
-    quiz_config = config.get("quiz_config", {})
-    quiz_type = quiz_config.get("type", "simple")
-    
-    if quiz_type == "complex" and section_id == "ege_profile":
-        # Для ЕГЭ Профиль - специальное меню
+    """Получить меню карточек для конкретного раздела"""
+    if section_id == "ege_profile":
         keyboard = [
             [KeyboardButton("1️⃣ Первая часть (задания 1-12)")],
             [KeyboardButton("📈 Графики функций")],
@@ -181,44 +168,39 @@ def get_quiz_section_menu(section_id):
         ]
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     
-    elif quiz_type == "by_category" and section_id == "ege_base":
-        # Для ЕГЭ База - категории Алгебра/Геометрия
+    elif section_id == "ege_base":
         keyboard = [
-            [KeyboardButton("🔢 Алгебра")],
+            [KeyboardButton("🔢 Арифметика и вычисления")],
             [KeyboardButton("📐 Геометрия")],
             [KeyboardButton("« Назад")]
         ]
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     
-    elif quiz_type == "by_class_with_categories" and section_id == "school":
-        # Для школы - классы
+    elif section_id == "school":
         keyboard = [
             [KeyboardButton("5️⃣6️⃣ 5-6 классы")],
             [KeyboardButton("7️⃣8️⃣ 7-8 классы")],
-            [KeyboardButton("9️⃣ 9 класс")],
-            [KeyboardButton("🔟1️⃣1️⃣ 10-11 классы")],
             [KeyboardButton("« Назад")]
         ]
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     
-    else:
-        # Для ОГЭ и других - простой список тем
-        topics = quiz_config.get("topics", [])
-        keyboard = []
-        row = []
-        
-        for topic in topics:
-            btn_text = f"{topic.get('icon', '📌')} {topic['name']}"
-            row.append(KeyboardButton(btn_text))
-            if len(row) == 2:
-                keyboard.append(row)
-                row = []
-        
-        if row:
-            keyboard.append(row)
-        
-        keyboard.append([KeyboardButton("« Назад")])
+    elif section_id == "oge":
+        keyboard = [
+            [KeyboardButton("1-5")],
+            [KeyboardButton("Числа и вычисления (6-8)")],
+            [KeyboardButton("Алгебраические выражения и уравнения (8-9)")],
+            [KeyboardButton("Функции и вероятности (10-11)")],
+            [KeyboardButton("Неравенства и прогрессии (13-14)")],
+            [KeyboardButton("Треугольники и окружности (15-16)")],
+            [KeyboardButton("Четырехугольники и фигуры на решетке (17-18)")],
+            [KeyboardButton("Уравнения, неравенства и текстовые задачи (20-21)")],
+            [KeyboardButton("Функции и геометрия (22-23)")],
+            [KeyboardButton("Сложные задачи (24-25)")],
+            [KeyboardButton("« Назад")]
+        ]
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+    
+    return get_back_keyboard()
 
 
 def get_quiz_category_topics_keyboard(section_id, category_name):
@@ -401,15 +383,7 @@ def get_teacher_categories_keyboard():
 
 
 def get_teacher_quiz_menu(section_id):
-    """
-    Меню создания карточек для учителя (в зависимости от раздела)
-    
-    Args:
-        section_id (str): ID раздела
-        
-    Returns:
-        ReplyKeyboardMarkup: Клавиатура для создания карточек
-    """
+    """Меню создания карточек для учителя"""
     if section_id == "ege_profile":
         keyboard = [
             [KeyboardButton("1️⃣ Первая часть (задания 1-12)")],
@@ -421,7 +395,7 @@ def get_teacher_quiz_menu(section_id):
         ]
     elif section_id == "ege_base":
         keyboard = [
-            [KeyboardButton("🔢 Алгебра")],
+            [KeyboardButton("🔢 Арифметика и вычисления")],
             [KeyboardButton("📐 Геометрия")],
             [KeyboardButton("« Назад")]
         ]
@@ -429,49 +403,44 @@ def get_teacher_quiz_menu(section_id):
         keyboard = [
             [KeyboardButton("5️⃣6️⃣ 5-6 классы")],
             [KeyboardButton("7️⃣8️⃣ 7-8 классы")],
-            [KeyboardButton("9️⃣ 9 класс")],
-            [KeyboardButton("🔟1️⃣1️⃣ 10-11 классы")],
             [KeyboardButton("« Назад")]
         ]
-    else:  # ОГЭ
+    elif section_id == "oge":
         keyboard = [
-            [KeyboardButton("🔢 Числа и вычисления")],
-            [KeyboardButton("🔣 Алгебраические выражения")],
-            [KeyboardButton("⚖️ Уравнения и неравенства")],
-            [KeyboardButton("📈 Функции и графики")],
-            [KeyboardButton("📐 Геометрия")],
+            [KeyboardButton("1-5")],
+            [KeyboardButton("Числа и вычисления (6-8)")],
+            [KeyboardButton("Алгебраические выражения и уравнения (8-9)")],
+            [KeyboardButton("Функции и вероятности (10-11)")],
+            [KeyboardButton("Неравенства и прогрессии (13-14)")],
+            [KeyboardButton("Треугольники и окружности (15-16)")],
+            [KeyboardButton("Четырехугольники и фигуры на решетке (17-18)")],
+            [KeyboardButton("Уравнения, неравенства и текстовые задачи (20-21)")],
+            [KeyboardButton("Функции и геометрия (22-23)")],
+            [KeyboardButton("Сложные задачи (24-25)")],
             [KeyboardButton("« Назад")]
         ]
+    else:
+        keyboard = [[KeyboardButton("« Назад")]]
     
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
-
 def get_teacher_quiz_submenu(section_id, category):
-    """
-    Подменю для выбора конкретной темы при создании карточек
-    """
-    config = get_section_config(section_id)
-    quiz_config = config.get("quiz_config", {})
-    
+    """Подменю для выбора конкретной темы при создании карточек"""
     if section_id == "ege_profile":
         if category == "first_part":
-            topics = quiz_config.get("first_part_topics", [])
+            topics = EGE_PROFILE_CONFIG["quiz_config"]["first_part_topics"]
             keyboard = []
             row = []
-            
             for topic in topics:
                 row.append(KeyboardButton(topic["name"]))
                 if len(row) == 2:
                     keyboard.append(row)
                     row = []
-            
             if row:
                 keyboard.append(row)
-            
             keyboard.append([KeyboardButton("« Назад")])
             return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
         else:
-            # Для отдельных тем
             keyboard = [
                 [KeyboardButton("📈 Графики функций")],
                 [KeyboardButton("📐 Тригонометрия")],
@@ -482,53 +451,53 @@ def get_teacher_quiz_submenu(section_id, category):
             return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     
     elif section_id == "ege_base":
-        categories = quiz_config.get("categories", [])
-        for cat in categories:
-            if cat["name"] == category:
-                topics = cat.get("topics", [])
-                keyboard = []
+        if category == "🔢 Арифметика и вычисления":
+            topics = [
+                "🧮 Вычисления (2, 3, 14, 16)",
+                "💰 Житейская математика (1, 6, 15)",
+                "📈 Производная (7)",
+                "🎲 Вероятность и логика (5, 21)",
+                "⚖️ Уравнения и неравенства (17, 18)",
+                "📝 Текстовые задачи (20)"
+            ]
+        elif category == "📐 Геометрия":
+            topics = [
+                "📏 Планиметрия (8, 9, 12)",
+                "🧊 Стереометрия (11, 13)"
+            ]
+        else:
+            return get_back_keyboard()
+        
+        keyboard = []
+        row = []
+        for topic in topics:
+            row.append(KeyboardButton(topic))
+            if len(row) == 2:
+                keyboard.append(row)
                 row = []
-                
-                for topic in topics:
-                    btn_text = f"{topic.get('icon', '📌')} {topic['name']}"
-                    row.append(KeyboardButton(btn_text))
-                    if len(row) == 2:
-                        keyboard.append(row)
-                        row = []
-                
-                if row:
-                    keyboard.append(row)
-                
-                keyboard.append([KeyboardButton("« Назад")])
-                return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
-    
-    elif section_id == "school":
-        classes = quiz_config.get("classes", [])
-        for cls in classes:
-            if cls["name"] == category:
-                categories = cls.get("categories", [])
-                keyboard = []
-                
-                for cat in categories:
-                    btn_text = f"{cat['icon']} {cat['name']}"
-                    keyboard.append([KeyboardButton(btn_text)])
-                
-                keyboard.append([KeyboardButton("« Назад")])
-                return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
-    
-    else:  # ОГЭ
-        # Простой список всех тем
-        keyboard = [
-            [KeyboardButton("🔢 Числа и вычисления")],
-            [KeyboardButton("🔣 Алгебраические выражения")],
-            [KeyboardButton("⚖️ Уравнения и неравенства")],
-            [KeyboardButton("📈 Функции и графики")],
-            [KeyboardButton("📐 Геометрия")],
-            [KeyboardButton("« Назад")]
-        ]
+        if row:
+            keyboard.append(row)
+        keyboard.append([KeyboardButton("« Назад")])
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
     
-    # Если ничего не найдено
+    elif section_id == "school":
+        if "5-6" in category:
+            keyboard = [
+                [KeyboardButton("🔢 Алгебра (5-6)")],
+                [KeyboardButton("📐 Геометрия (5-6)")],
+                [KeyboardButton("« Назад")]
+            ]
+        else:
+            keyboard = [
+                [KeyboardButton("🔢 Алгебра (7-8)")],
+                [KeyboardButton("📐 Геометрия (7-8)")],
+                [KeyboardButton("« Назад")]
+            ]
+        return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+    
+    elif section_id == "oge":
+        return get_teacher_quiz_menu(section_id)
+    
     return get_back_keyboard()
 
 
