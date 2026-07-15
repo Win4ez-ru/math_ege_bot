@@ -36,8 +36,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Главный обработчик всех текстовых сообщений"""
     user_id = update.effective_user.id
     text = update.message.text
-    
-    print(f"📨 Получено сообщение: '{text}' от пользователя {user_id}")
+
+    logger.debug("Received a text message")
     
     is_teacher = db.is_admin(user_id)
     
@@ -67,9 +67,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def handle_document(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Обработка загруженных документов (файлов)"""
-    user_id = update.effective_user.id
-    
-    logger.info(f"📎 Получен файл от пользователя {user_id}")
+    logger.info("Received a document")
     
     # Проверяем, не в процессе ли создания карточки (ожидание фото)
     if context.user_data.get("awaiting_quiz_photo"):
@@ -109,13 +107,17 @@ async def handle_document(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Обработка фотографий"""
-    logger.info(f"📸 Получено фото от пользователя {update.effective_user.id}")
+    logger.info("Received a photo")
     await handle_document(update, context)
 
 
 async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Глобальный обработчик ошибок"""
-    logger.error(f"❌ Ошибка: {context.error} при обработке update {update}")
+    error = context.error
+    logger.error(
+        "Unhandled Telegram update error",
+        exc_info=(type(error), error, error.__traceback__),
+    )
     
     if update and update.effective_message:
         await update.effective_message.reply_text(
@@ -125,10 +127,12 @@ async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     """Главная функция запуска бота"""
+    if not BOT_TOKEN:
+        raise RuntimeError("BOT_TOKEN is not configured. Copy .env.example to .env and add a fresh token.")
+
     print("=" * 50)
     print("🤖 Бот для подготовки к ЕГЭ/ОГЭ по математике")
     print("=" * 50)
-    print(f"👨‍🏫 Режим учителя доступен для ID: {ADMIN_ID}")
     print(f"📁 Файлы сохраняются в: {UPLOADS_DIR}")
     print("=" * 50)
     

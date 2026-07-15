@@ -2,15 +2,15 @@ import json
 import os
 from pathlib import Path
 from datetime import datetime
-from config.settings import ADMIN_ID
+from config.settings import ADMIN_ID, DATA_FILE
 
 class Database:
-    def __init__(self, file_path="math_bot_data_test.json"):
-        self.file_path = file_path
+    def __init__(self, file_path=DATA_FILE):
+        self.file_path = Path(file_path)
         self.data = self.load()
     
     def load(self):
-        if Path(self.file_path).exists():
+        if self.file_path.exists():
             with open(self.file_path, 'r', encoding='utf-8') as f:
                 return json.load(f)
         return {
@@ -26,8 +26,13 @@ class Database:
         }
     
     def save(self):
-        with open(self.file_path, 'w', encoding='utf-8') as f:
+        self.file_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = self.file_path.with_suffix(f"{self.file_path.suffix}.tmp")
+        with open(temporary_path, 'w', encoding='utf-8') as f:
             json.dump(self.data, f, ensure_ascii=False, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporary_path, self.file_path)
     
     # ===== Пользователи =====
     def get_user(self, user_id):
@@ -530,7 +535,7 @@ class Database:
         return students
 
 # Глобальный экземпляр БД
-db = Database("math_bot_data_test.json")
+db = Database()
 db.init_sections()
 db.init_topics()
 db.init_quiz_topics()
