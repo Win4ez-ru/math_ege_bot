@@ -1,5 +1,7 @@
 # Math EGE Bot
 
+[![CI](https://github.com/Win4ez-ru/math_ege_bot/actions/workflows/ci.yml/badge.svg)](https://github.com/Win4ez-ru/math_ege_bot/actions/workflows/ci.yml)
+
 Telegram bot for preparing for Russian EGE and OGE mathematics exams. It combines student practice, quizzes, homework workflows, learning materials, and teacher-facing progress tools in one bot.
 
 > Security note: runtime credentials, user records, homework submissions, and uploaded learning materials are intentionally excluded from this repository.
